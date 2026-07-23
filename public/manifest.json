@@ -3,6 +3,11 @@
   "name": "Slop Detector",
   "version": "0.1.0",
   "description": "Highlights AI slop in your X feed and lets you block the author in one click.",
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
   "permissions": ["storage"],
   "host_permissions": ["https://api.anthropic.com/*"],
   "background": {

@@ -8,6 +8,8 @@ function save(): void {
   chrome.storage.local.set({ settings });
 }
 
+let apiKeyInvalid = false;
+
 function renderSettings(): void {
   $<HTMLInputElement>("#enabled").checked = settings.enabled;
   const radio = document.querySelector<HTMLInputElement>(
@@ -16,7 +18,9 @@ function renderSettings(): void {
   if (radio) radio.checked = true;
   $("#llm-status").textContent =
     settings.apiKey && settings.llmEnabled
-      ? "AI verification: on"
+      ? apiKeyInvalid
+        ? "AI verification: ⚠ API key invalid"
+        : "AI verification: on"
       : "AI verification: off — add API key in Options";
 }
 
@@ -38,8 +42,9 @@ function renderStats(stats: Partial<Stats> | undefined): void {
 }
 
 async function main(): Promise<void> {
-  const stored = await chrome.storage.local.get(["settings", "stats"]);
+  const stored = await chrome.storage.local.get(["settings", "stats", "apiKeyInvalid"]);
   settings = { ...DEFAULT_SETTINGS, ...(stored.settings ?? {}) };
+  apiKeyInvalid = stored.apiKeyInvalid === true;
   renderSettings();
   renderStats(stored.stats);
 
