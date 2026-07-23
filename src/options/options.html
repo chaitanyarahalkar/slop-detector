@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Slop Detector — Options</title>
+    <link rel="stylesheet" href="./options.css" />
+  </head>
+  <body>
+    <main>
+      <h1>⚠ Slop Detector — Options</h1>
+
+      <section>
+        <h2>AI verification (optional)</h2>
+        <p class="note">
+          With an Anthropic API key, borderline posts are double-checked by Claude before
+          being flagged. Without one, the extension runs on local heuristics only and makes
+          no network requests.
+        </p>
+        <div class="key-row">
+          <input type="password" id="api-key" placeholder="sk-ant-…" autocomplete="off" />
+          <button type="button" id="show-key" title="Show/hide key">👁</button>
+          <button type="button" id="test-key">Test key</button>
+        </div>
+        <p id="key-status" class="note"></p>
+        <label class="check">
+          <input type="checkbox" id="llm-enabled" />
+          Escalate borderline posts to Claude
+        </label>
+        <p class="note warn">
+          The key is stored unencrypted in this extension's local storage and is only ever
+          sent to api.anthropic.com. Post text from your feed is sent to the API for
+          classification when escalation is on.
+        </p>
+      </section>
+
+      <section>
+        <h2>Allowlist</h2>
+        <p class="note">One handle per line (without @). These accounts are never flagged.</p>
+        <textarea id="allowlist" rows="8" spellcheck="false" placeholder="handle_one&#10;handle_two"></textarea>
+      </section>
+
+      <div class="save-row">
+        <button type="button" id="save">Save</button>
+        <span id="save-status" class="note"></span>
+      </div>
+    </main>
+    <script type="module" src="./options.ts"></script>
+  </body>
+</html>

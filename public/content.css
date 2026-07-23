@@ -1,0 +1,141 @@
+/* Slop Detector injected styles */
+
+article[data-testid="tweet"].slop-flagged {
+  outline: 2px solid rgba(244, 93, 34, 0.75);
+  outline-offset: -2px;
+  border-radius: 12px;
+  background: rgba(244, 93, 34, 0.06);
+}
+
+article[data-testid="tweet"].slop-blocked {
+  opacity: 0.45;
+  filter: grayscale(0.8);
+}
+
+.slop-badge {
+  position: absolute;
+  top: 6px;
+  right: 6px;
+  z-index: 20;
+  font-family: system-ui, -apple-system, sans-serif;
+}
+
+.slop-badge-btn {
+  background: #f45d22;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.25);
+}
+
+.slop-badge-btn:hover {
+  background: #d84a15;
+}
+
+.slop-src {
+  opacity: 0.85;
+  font-weight: 400;
+}
+
+.slop-popover {
+  position: absolute;
+  top: 28px;
+  right: 0;
+  width: 260px;
+  background: #fff;
+  color: #0f1419;
+  border: 1px solid #cfd9de;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  padding: 12px;
+  font-size: 13px;
+  text-align: left;
+}
+
+@media (prefers-color-scheme: dark) {
+  .slop-popover {
+    background: #15202b;
+    color: #f7f9f9;
+    border-color: #38444d;
+  }
+}
+
+.slop-popover-title {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.slop-reasons {
+  margin: 0 0 10px;
+  padding-left: 18px;
+}
+
+.slop-reasons li {
+  margin: 2px 0;
+}
+
+.slop-actions {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.slop-block-btn {
+  flex: 1;
+  background: #d21e2b;
+  color: #fff;
+  border: none;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.slop-block-btn:hover:not(:disabled) {
+  background: #b01822;
+}
+
+.slop-block-btn:disabled {
+  opacity: 0.7;
+  cursor: default;
+}
+
+.slop-dismiss-btn {
+  flex: 1;
+  background: transparent;
+  color: inherit;
+  border: 1px solid #cfd9de;
+  border-radius: 999px;
+  padding: 6px 10px;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.slop-allow-link {
+  display: block;
+  font-size: 12px;
+  color: #1d9bf0;
+  text-decoration: none;
+}
+
+.slop-allow-link:hover {
+  text-decoration: underline;
+}
+
+.slop-toast {
+  position: absolute;
+  top: 28px;
+  right: 0;
+  background: #0f1419;
+  color: #fff;
+  border-radius: 8px;
+  padding: 6px 10px;
+  font-size: 12px;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Slop Detector</title>
+    <link rel="stylesheet" href="./popup.css" />
+  </head>
+  <body>
+    <main>
+      <header class="row header">
+        <h1>⚠ Slop Detector</h1>
+        <label class="switch" title="Enable or disable scanning">
+          <input type="checkbox" id="enabled" />
+          <span class="slider"></span>
+        </label>
+      </header>
+
+      <section>
+        <h2>Sensitivity</h2>
+        <div class="seg" role="radiogroup" id="sensitivity">
+          <label><input type="radio" name="sens" value="low" /><span>Low</span></label>
+          <label><input type="radio" name="sens" value="medium" /><span>Medium</span></label>
+          <label><input type="radio" name="sens" value="high" /><span>High</span></label>
+        </div>
+      </section>
+
+      <section>
+        <div class="row">
+          <h2>Stats <span id="since" class="muted"></span></h2>
+          <button id="reset" class="link-btn" type="button">reset</button>
+        </div>
+        <div class="stats">
+          <div><b id="stat-scanned">0</b><span>scanned</span></div>
+          <div><b id="stat-flagged">0</b><span>flagged</span></div>
+          <div><b id="stat-blocked">0</b><span>blocked</span></div>
+          <div><b id="stat-llm">0</b><span>AI checks</span></div>
+        </div>
+      </section>
+
+      <footer class="row">
+        <span id="llm-status" class="muted"></span>
+        <a href="#" id="open-options">Options</a>
+      </footer>
+    </main>
+    <script type="module" src="./popup.ts"></script>
+  </body>
+</html>
