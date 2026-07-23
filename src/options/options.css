@@ -1,0 +1,89 @@
+:root {
+  color-scheme: light dark;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, sans-serif;
+  font-size: 14px;
+}
+
+main {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+}
+
+h1 {
+  font-size: 20px;
+}
+
+h2 {
+  font-size: 14px;
+  margin: 24px 0 4px;
+}
+
+.note {
+  font-size: 12px;
+  opacity: 0.75;
+  margin: 4px 0 8px;
+}
+
+.note.warn {
+  opacity: 0.6;
+}
+
+.key-row {
+  display: flex;
+  gap: 6px;
+}
+
+.key-row input {
+  flex: 1;
+  padding: 8px;
+  border: 1px solid #cfd9de;
+  border-radius: 6px;
+  font-family: monospace;
+}
+
+button {
+  padding: 8px 14px;
+  border: 1px solid #cfd9de;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  border-color: #f45d22;
+}
+
+#save {
+  background: #f45d22;
+  color: #fff;
+  border: none;
+  font-weight: 700;
+}
+
+.check {
+  display: block;
+  margin: 10px 0;
+}
+
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 8px;
+  border: 1px solid #cfd9de;
+  border-radius: 6px;
+  font-family: monospace;
+  resize: vertical;
+}
+
+.save-row {
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
